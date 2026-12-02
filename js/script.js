@@ -408,8 +408,7 @@ loginForm.addEventListener("submit", async (event) => {
     }
 
     loginButton.disabled = true;
-    loginButton.textContent = "Logging in...";
-
+    loginButton.textContent = t("buttons.loggingIn");
     try {
         const email = `${username}@moviescollection.invalid`;
 
@@ -436,7 +435,7 @@ loginForm.addEventListener("submit", async (event) => {
 
     } finally {
         loginButton.disabled = false;
-        loginButton.textContent = "Log in";
+        loginButton.textContent = t("buttons.login");
     }
 });
 
@@ -1004,12 +1003,12 @@ async function loadLibraryMovies() {
 
     if (!movies || movies.length === 0) {
         libraryMovies.innerHTML = `
-            <p class="empty-library">
-                ${activeLibraryTab === "watchlist"
-                ? "Twoja lista obejrzanych filmów jest pusta."
-                : "Nie masz jeszcze żadnych obejrzanych filmów."}
-            </p>
-        `;
+    <p class="empty-library">
+        ${activeLibraryTab === "watchlist"
+                ? t("library.emptyWatchlist")
+                : t("library.emptyWatched")}
+    </p>
+`;
         return;
     }
 
