@@ -14,25 +14,33 @@
 <body>
 
     <main class="app-container">
-
+        <!-- LANGUAGE SWITCHER -->
+        <div class="language-switch">
+            <button type="button" id="lang-pl" class="active">PL</button>
+            <button type="button" id="lang-en">EN</button>
+        </div>
         <!-- EKRAN LOGOWANIA -->
         <section id="login-screen" class="login-screen">
             <div class="login-card">
                 <h1>Owcza Kupa</h1>
                 <hr>
                 <form id="login-form">
-                    <label for="username">Nazwa użytkownika</label>
-                    <input type="text" id="username" placeholder="Wpisz nazwę użytkownika" autocomplete="username"
-                        required>
+                    <label for="username" data-i18n="login.username">Nazwa użytkownika</label>
 
-                    <label for="password">Hasło</label>
-                    <input type="password" id="password" placeholder="Wpisz hasło" autocomplete="current-password"
-                        required>
+                    <input type="text" id="username" placeholder="Wpisz nazwę użytkownika"
+                        data-i18n-placeholder="login.usernamePlaceholder" autocomplete="username" required>
+
+                    <label for="password" data-i18n="login.password">Hasło</label>
+
+                    <input type="password" id="password" placeholder="Wpisz hasło"
+                        data-i18n-placeholder="login.passwordPlaceholder" autocomplete="current-password" required>
+
                     <label class="remember-me">
                         <input type="checkbox" id="remember-me">
-                        Zapamiętaj mnie
+                        <span data-i18n="login.rememberMe">Zapamiętaj mnie</span>
                     </label>
-                    <button type="submit" id="login-button">
+
+                    <button type="submit" id="login-button" data-i18n="login.submit">
                         Zaloguj się
                     </button>
 
@@ -51,11 +59,12 @@
                 </div>
 
                 <div class="header-actions">
-                    <button type="button" id="profile-button" class="profile-button" title="Profil">
+                    <button type="button" id="profile-button" class="profile-button" title="Profil"
+                        data-i18n-title="header.profile">
                         <img id="header-avatar" src="default-avatar.png" alt="Profil">
                     </button>
 
-                    <button type="button" id="logout-button" class="logout-button">
+                    <button type="button" id="logout-button" class="logout-button" data-i18n="header.logout">
                         Wyloguj się
                     </button>
                 </div>
@@ -63,30 +72,29 @@
 
 
             <div class="welcome-section">
-                <h2>Witaj ponownie!</h2>
+                <h2 data-i18n="header.welcome">Witaj ponownie!</h2>
             </div>
 
             <div class="stats-container">
                 <div class="stat-card library-stat" id="watched-stat">
                     <span class="stat-number" id="watched-count">0</span>
-                    <span>Obejrzane filmy</span>
+                    <span data-i18n="stats.watched">Obejrzane filmy</span>
                 </div>
 
                 <div class="stat-card library-stat" id="watchlist-stat">
                     <span class="stat-number" id="watchlist-count">0</span>
-                    <span>Filmy do obejrzenia</span>
+                    <span data-i18n="stats.watchlist">Filmy do obejrzenia</span>
                 </div>
             </div>
 
             <div class="search-section">
-                <h2>Wyszukaj filmy</h2>
-
+                <h2 data-i18n="search.title">Wyszukaj filmy</h2>
                 <form id="movie-search-form">
-                    <input type="text" id="movie-search-input" placeholder="Wpisz tytuł filmu..." required>
-                    <select id="movie-year">
-                        <option value="">Wszystkie lata</option>
+                    <input type="text" id="movie-search-input" placeholder="Wpisz tytuł filmu..."
+                        data-i18n-placeholder="search.placeholder" required> <select id="movie-year">
+                        <option value="" data-i18n="search.allYears">Wszystkie lata</option>
                     </select>
-                    <button type="submit">Szukaj</button>
+                    <button type="submit" data-i18n="search.submit">Szukaj</button>
                 </form>
 
                 <p id="search-error" class="error-message"></p>
@@ -95,18 +103,17 @@
             </div>
 
             <section class="library-section">
-                <h2>Biblioteka filmów</h2>
-
+                <h2 data-i18n="library.title">Biblioteka filmów</h2>
                 <div class="library-tabs">
-                    <button type="button" id="watchlist-tab" class="library-tab active">
+                    <button type="button" id="watchlist-tab" class="library-tab active" data-i18n="library.watchlist">
                         Do obejrzenia
                     </button>
 
-                    <button type="button" id="watched-tab" class="library-tab">
+                    <button type="button" id="watched-tab" class="library-tab" data-i18n="library.watched">
                         Obejrzane
                     </button>
 
-                    <button type="button" id="users-tab" class="library-tab">
+                    <button type="button" id="users-tab" class="library-tab" data-i18n="library.users">
                         Użytkownicy
                     </button>
                 </div>
@@ -120,7 +127,7 @@
 
                     <!-- Selected user's library -->
                     <div id="user-library-view" class="hidden">
-                        <button type="button" id="back-to-users">
+                        <button type="button" id="back-to-users" data-i18n="library.backToUsers">
                             ‹ Wróć do użytkowników
                         </button>
 
@@ -129,15 +136,19 @@
 
                             <h3 id="selected-username"></h3>
                         </div>
+
                         <div class="library-tabs">
-                            <button type="button" id="public-watchlist-tab" class="library-tab active">
+                            <button type="button" id="public-watchlist-tab" class="library-tab active"
+                                data-i18n="library.watchlist">
                                 Do obejrzenia
                             </button>
 
-                            <button type="button" id="public-watched-tab" class="library-tab">
+                            <button type="button" id="public-watched-tab" class="library-tab"
+                                data-i18n="library.watched">
                                 Obejrzane
                             </button>
                         </div>
+
 
                         <div id="user-library-movies" class="movie-grid"></div>
                     </div>
@@ -149,7 +160,7 @@
 
     </main>
 
-    <button type="button" id="back-to-top" title="Wróć na górę">
+    <button type="button" id="back-to-top" title="Wróć na górę" data-i18n-title="general.backToTop">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 19V5"></path>
@@ -161,13 +172,21 @@
         <div class="profile-modal-content">
             <button id="close-profile-modal" type="button">×</button>
 
-            <h2>Twoje Profilowe</h2>
-
+            <h2 data-i18n="profile.title">Twoje zdjęcie profilowe</h2>
             <img id="profile-preview" src="default-avatar.png" alt="Zdjęcie profilowe">
 
-            <input type="file" id="avatar-input" accept="image/png, image/jpeg, image/webp">
+            <div class="avatar-file-picker">
+                <label for="avatar-input" class="avatar-file-button" data-i18n="profile.chooseFile">
+                    Wybierz plik
+                </label>
 
-            <button id="save-avatar-button" type="button">
+                <span id="avatar-file-name" data-i18n="profile.noFileChosen">
+                    Nie wybrano pliku
+                </span>
+
+                <input type="file" id="avatar-input" accept="image/png, image/jpeg, image/webp" hidden>
+            </div>
+            <button id="save-avatar-button" type="button" data-i18n="profile.save">
                 Zapisz zdjęcie
             </button>
         </div>

@@ -2,102 +2,98 @@
    GLOBAL SETTINGS
    ========================================== */
 
-/* Applies to every element on the page */
 * {
     margin: 0;
-    /* Removes default outer spacing */
     padding: 0;
-    /* Removes default inner spacing */
     box-sizing: border-box;
-    /* Includes padding and border in element width */
 }
 
-/* Main page settings */
 body {
     font-family: Arial, sans-serif;
-    /* Font used throughout the website */
     min-height: 100vh;
-    /* Makes the page at least as tall as the screen */
 }
 
-/* Main application wrapper */
 .app-container {
     width: 100%;
-    /* Takes the full available width */
     min-height: 100vh;
-    /* Minimum height of the screen */
 }
 
+/* LANGUAGE SWITCHER */
 
-/* ==========================================
-   LOGIN SCREEN
-   ========================================== */
+.language-switch {
+    display: flex;
+    justify-content: flex-end;
+    gap: 6px;
+    padding: 12px 20px 0;
+}
 
-/* Centers the login card horizontally and vertically */
+.language-switch button {
+    min-width: 44px;
+    min-height: 40px;
+    padding: 8px 12px;
+    border: 1px solid #454c5b;
+    border-radius: 7px;
+    background: #303541;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.language-switch button.active {
+    background: #454c5b;
+    border-color: #9ca3af;
+}
+
+/* LOGIN SCREEN */
+
 .login-screen {
     min-height: 100vh;
     display: flex;
     justify-content: center;
-    /* Horizontal alignment */
     align-items: center;
-    /* Vertical alignment */
     padding: 20px;
 }
 
-/* Login form container */
 .login-card {
     width: 100%;
     max-width: 400px;
-    /* Maximum width of the login card */
     padding: 40px;
     border-radius: 14px;
-    /* Rounded corners */
 }
 
-/* Login title */
 .login-card h1 {
     text-align: center;
     font-size: 28px;
     margin-bottom: 8px;
 }
 
-/* Text below the login title */
 .subtitle {
     text-align: center;
     margin-bottom: 35px;
 }
 
-/* General form layout */
 form {
     display: flex;
     flex-direction: column;
-    /* Places form elements vertically */
     margin-top: 25px;
 }
 
-/* Form labels */
 label {
     font-size: 14px;
     margin-bottom: 8px;
 }
 
-/* Input fields */
 input {
     padding: 13px;
     margin-bottom: 20px;
     border: 1px solid;
-    /* Border around input fields */
     border-radius: 7px;
     font-size: 14px;
 }
 
-/* Appearance when an input field is selected */
 input:focus {
     outline: none;
-    /* Removes the default browser outline */
 }
 
-/* Main buttons */
 button {
     padding: 13px;
     border: none;
@@ -105,46 +101,28 @@ button {
     font-size: 15px;
     font-weight: bold;
     cursor: pointer;
-    /* Shows a pointer when hovering */
 }
 
-/* Button hover effect */
-button:hover {
-    /* Add your hover background color here */
-}
-
-/* Login error messages */
 .error-message {
     font-size: 13px;
     margin-top: 15px;
     text-align: center;
 }
 
+/* MAIN APPLICATION */
 
-/* ==========================================
-   MAIN APPLICATION
-   ========================================== */
-
-/* Hides elements when they are not needed */
-.hidden {
-    display: none !important;
-}
-
-/* Ensures login and main screens can be hidden */
+.hidden,
 #login-screen.hidden,
 #main-screen.hidden {
     display: none !important;
 }
 
-/* Main application width and positioning */
 #main-screen {
     max-width: 1200px;
     margin: auto;
-    /* Centers the application */
     padding: 35px 25px;
 }
 
-/* Header containing the title and logout button */
 .main-header {
     display: flex;
     justify-content: space-between;
@@ -153,47 +131,34 @@ button:hover {
     border-bottom: 1px solid;
 }
 
-/* Main application title */
-.main-header h1 {
-    font-size: 26px;
-}
-
-/* Subtitle inside the header */
 .main-header p {
     margin-top: 5px;
 }
 
-/* Logout button */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
 .logout-button {
     padding: 10px 20px;
 }
 
-/* Welcome section spacing */
 .welcome-section {
     margin: 40px 0 25px;
 }
 
-/* Welcome title */
 .welcome-section h2 {
     margin-bottom: 8px;
 }
 
-/* Welcome description and placeholder text */
-.welcome-section p,
-.placeholder-section p {
-    /* Text styling */
-}
-
-/* Statistics container */
 .stats-container {
     display: flex;
     gap: 20px;
-    /* Space between statistic cards */
     flex-wrap: wrap;
-    /* Allows cards to move to the next line */
 }
 
-/* Individual statistic cards */
 .stat-card {
     border: 1px solid;
     border-radius: 10px;
@@ -204,13 +169,11 @@ button:hover {
     gap: 10px;
 }
 
-/* Large numbers inside statistic cards */
 .stat-number {
     font-size: 32px;
     font-weight: bold;
 }
 
-/* Placeholder section */
 .placeholder-section {
     border: 1px solid;
     border-radius: 10px;
@@ -218,27 +181,20 @@ button:hover {
     margin-top: 30px;
 }
 
-/* Placeholder section title */
 .placeholder-section h2 {
     margin-bottom: 10px;
 }
 
+/* MOVIE SEARCH */
 
-/* ==========================================
-   MOVIE SEARCH
-   ========================================== */
-
-/* Search section spacing */
 .search-section {
     margin-top: 40px;
 }
 
-/* Search section title */
 .search-section h2 {
     margin-bottom: 20px;
 }
 
-/* Search form: input and button in one row */
 #movie-search-form {
     display: flex;
     flex-direction: row;
@@ -246,204 +202,12 @@ button:hover {
     margin-bottom: 20px;
 }
 
-/* Search input takes all available space */
 #movie-search-input {
     flex: 1;
+    min-width: 0;
     margin-bottom: 0;
 }
 
-/* Search button width */
-#movie-search-form button {
-    min-width: 100px;
-}
-
-/* Grid containing movie cards */
-.movie-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-    gap: 20px;
-    margin-top: 25px;
-}
-
-/* Individual movie card */
-.movie-card {
-    border: 1px solid;
-    border-radius: 10px;
-    overflow: hidden;
-    /* Keeps content inside rounded corners */
-}
-
-/* Movie poster */
-.movie-card img {
-    width: 100%;
-    display: block;
-    aspect-ratio: 2 / 3;
-    /* Poster proportions */
-    object-fit: cover;
-    /* Fills the poster area without distortion */
-}
-
-/* Placeholder displayed when a poster is unavailable */
-.no-poster {
-    aspect-ratio: 2 / 3;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-/* Movie information container */
-.movie-info {
-    padding: 15px;
-}
-
-/* Movie title */
-.movie-info h3 {
-    font-size: 16px;
-    margin-bottom: 8px;
-}
-
-/* Movie year and genres */
-.movie-info p {
-    font-size: 13px;
-    margin-bottom: 8px;
-    line-height: 1.5;
-    /* Space between lines */
-}
-
-/* Buttons inside movie cards */
-.movie-info button {
-    width: 100%;
-    margin-top: 10px;
-    font-size: 13px;
-    padding: 10px;
-}
-
-/* Disabled movie buttons */
-.movie-info button:disabled {
-    opacity: 0.7;
-    /* Makes the button look inactive */
-    cursor: default;
-}
-
-
-/* ==========================================
-   PERSONAL LIBRARY
-   ========================================== */
-
-/* Library section spacing */
-.library-section {
-    margin-top: 40px;
-}
-
-/* Library title */
-.library-section h2 {
-    margin-bottom: 20px;
-}
-
-/* Tabs for switching between movie lists */
-.library-tabs {
-    display: flex;
-    gap: 10px;
-    border-bottom: 1px solid;
-    margin-bottom: 25px;
-}
-
-/* Individual library tab */
-.library-tab {
-    border-radius: 7px 7px 0 0;
-    padding: 12px 22px;
-    border-bottom: 3px solid transparent;
-}
-
-/* Currently selected tab */
-.library-tab.active {
-    border-bottom: 3px solid;
-    /* Visual indicator of the active tab */
-}
-
-/* Buttons inside the personal library */
-.movie-actions {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin-top: 12px;
-}
-
-/* Library action button sizes */
-.movie-actions button {
-    width: 100%;
-    padding: 10px;
-}
-
-/* Remove movie button */
-.movie-actions .remove-movie-button {
-    border: 1px solid;
-}
-
-/* Remove button hover effect */
-.movie-actions .remove-movie-button:hover {
-    /* Add your hover styling here */
-}
-
-/* Disabled library buttons */
-.movie-actions button:disabled {
-    opacity: 0.6;
-    cursor: wait;
-}
-
-/* Message displayed when the library is empty */
-.empty-library {
-    padding: 25px 0;
-}
-
-
-/* ==========================================
-   CLICKABLE STATISTICS
-   ========================================== */
-
-/* Makes statistic cards clickable */
-.library-stat {
-    cursor: pointer;
-    transition: transform 0.2s, background 0.2s;
-}
-
-/* Effect when hovering over statistic cards */
-.library-stat:hover {
-    transform: translateY(-3px);
-    /* Moves the card slightly upwards */
-}
-
-
-/* ==========================================
-   RESPONSIVE DESIGN
-   ========================================== */
-
-/* Styles for screens narrower than 500px (mobile phones) */
-@media (max-width: 500px) {
-
-    /* Smaller login card padding */
-    .login-card {
-        padding: 25px;
-    }
-
-    /* Header elements align to the top */
-    .main-header {
-        align-items: flex-start;
-        gap: 15px;
-    }
-
-    /* Statistics cards are displayed vertically */
-    .stats-container {
-        flex-direction: column;
-    }
-
-    /* Smaller spacing around the main application */
-    #main-screen {
-        padding: 25px 15px;
-    }
-}
-
-/* Movie year filter */
 #movie-year {
     padding: 13px;
     border: 1px solid;
@@ -452,68 +216,173 @@ button:hover {
     cursor: pointer;
 }
 
-h1 {
-    font-family: 'Imperial Script', cursive;
-    /* Custom font for main headings */
-    font-size: 40px !important;
-
+#movie-search-form button {
+    min-width: 100px;
 }
 
-/* Watched movie - green border */
+.movie-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.movie-card {
+    border: 1px solid;
+    border-radius: 10px;
+    overflow: hidden;
+    min-width: 0;
+}
+
+.movie-card img {
+    width: 100%;
+    display: block;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+}
+
+.no-poster {
+    aspect-ratio: 2 / 3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.movie-info {
+    padding: 15px;
+}
+
+.movie-info h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+.movie-info p {
+    font-size: 13px;
+    margin-bottom: 8px;
+    line-height: 1.5;
+}
+
+.movie-info button {
+    width: 100%;
+    margin-top: 10px;
+    font-size: 13px;
+    padding: 10px;
+}
+
+.movie-info button:disabled {
+    opacity: 0.7;
+    cursor: default;
+}
+
 .movie-card.movie-watched {
     border: 2px solid #4caf50;
 }
 
-/* Movie added to watchlist - yellow border */
 .movie-card.movie-to-watch {
     border: 2px solid #ffc107;
 }
 
-/* Back to top button */
+/* PERSONAL LIBRARY */
+
+.library-section {
+    margin-top: 40px;
+}
+
+.library-section h2 {
+    margin-bottom: 20px;
+}
+
+.library-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 1px solid;
+    margin-bottom: 25px;
+}
+
+.library-tab {
+    border-radius: 7px 7px 0 0;
+    padding: 12px 22px;
+    border-bottom: 3px solid transparent;
+}
+
+.library-tab.active {
+    border-bottom: 3px solid;
+}
+
+.movie-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.movie-actions button {
+    width: 100%;
+    padding: 10px;
+}
+
+.movie-actions .remove-movie-button {
+    border: 1px solid;
+}
+
+.movie-actions button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.movie-actions button.status-label:disabled {
+    cursor: default;
+}
+
+.empty-library {
+    padding: 25px 0;
+}
+
+.library-stat {
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.library-stat:hover {
+    transform: translateY(-3px);
+}
+
+/* GENERAL HEADINGS */
+
+h1 {
+    font-family: 'Imperial Script', cursive;
+    font-size: 38px;
+}
+
+/* BACK TO TOP */
+
 #back-to-top {
     position: fixed;
     bottom: 25px;
     right: 25px;
-
     width: 45px;
     height: 45px;
-
+    padding: 0;
     border: none;
     border-radius: 50%;
-
     font-size: 24px;
     cursor: pointer;
-
-    display: none;
-    z-index: 1000;
-
-    transition: opacity 0.3s ease;
-}
-
-/* Show button when scrolling */
-#back-to-top.visible {
-    display: block;
-}
-
-#back-to-top {
     display: none;
     align-items: center;
     justify-content: center;
+    z-index: 1000;
+    transition: opacity 0.3s ease;
 }
 
 #back-to-top.visible {
     display: flex;
 }
 
+/* PROFILE */
 
-/* HEADER ACTIONS */
-.header-actions {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-/* PROFILE BUTTON */
 .profile-button {
     width: 62px;
     height: 62px;
@@ -523,6 +392,7 @@ h1 {
     overflow: hidden;
     cursor: pointer;
     background: #252832;
+    flex-shrink: 0;
 }
 
 .profile-button img {
@@ -531,13 +401,6 @@ h1 {
     object-fit: cover;
     display: block;
 }
-
-/* PROFILE MODAL */
-
-
-/* ==========================================
-   PROFILE MODAL
-========================================== */
 
 .profile-modal {
     position: fixed;
@@ -583,15 +446,11 @@ h1 {
     }
 }
 
-/* MODAL TITLE */
-
 .profile-modal-content h2 {
     color: #ffffff;
     font-size: 24px;
     margin: 0;
 }
-
-/* CLOSE BUTTON */
 
 #close-profile-modal {
     position: absolute;
@@ -609,8 +468,6 @@ h1 {
     color: #ffffff;
 }
 
-/* PROFILE IMAGE PREVIEW */
-
 #profile-preview {
     width: 145px;
     height: 145px;
@@ -620,8 +477,6 @@ h1 {
     padding: 3px;
     background: #252832;
 }
-
-/* AVATAR FILE INPUT */
 
 #avatar-input {
     width: 100%;
@@ -643,8 +498,6 @@ h1 {
 #avatar-input::file-selector-button:hover {
     background: #414958;
 }
-
-/* SAVE AVATAR BUTTON */
 
 #save-avatar-button {
     width: 100%;
@@ -711,7 +564,6 @@ h1 {
     margin-top: 5px;
 }
 
-
 /* MOVIE RATINGS */
 
 .movie-rating {
@@ -740,6 +592,7 @@ h1 {
     justify-content: center;
     width: 100%;
     min-width: 0;
+    min-height: 32px;
     padding: 2px 0;
     margin: 0;
     background: none;
@@ -765,20 +618,7 @@ h1 {
     cursor: wait;
 }
 
-/* MOBILE */
-
-@media (max-width: 480px) {
-    .rating-stars {
-        max-width: 230px;
-    }
-
-    .rating-star {
-        font-size: 17px;
-    }
-}
-
-
-/* PUBLIC USER LIBRARY VIEW */
+/* PUBLIC USER LIBRARY */
 
 #user-library-view {
     margin-top: 30px;
@@ -802,18 +642,6 @@ h1 {
     background: #343945;
 }
 
-#selected-username {
-    margin: 0 0 25px 0;
-    font-size: 24px;
-    color: #ffffff;
-}
-
-#user-library-view .library-tabs {
-    margin-bottom: 25px;
-}
-
-/* PUBLIC PROFILE HEADER */
-
 .public-profile-header {
     display: flex;
     flex-direction: column;
@@ -834,9 +662,423 @@ h1 {
 #selected-username {
     margin: 0;
     font-size: 24px;
-    color: black;
+    color: #ffffff;
 }
 
 #user-library-view .library-tabs {
     margin-bottom: 25px;
+}
+
+/* RESPONSIVE LAYOUT */
+
+@media (max-width: 600px) {
+    .login-card {
+        padding: 25px;
+    }
+
+    #main-screen {
+        padding: 25px 15px;
+    }
+
+    .main-header {
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .header-actions {
+        flex-wrap: wrap;
+    }
+
+    .stats-container {
+        flex-direction: column;
+    }
+
+    .stat-card {
+        width: 100%;
+        min-width: 0;
+    }
+
+    #movie-search-form {
+        flex-direction: column;
+    }
+
+    #movie-search-input,
+    #movie-year,
+    #movie-search-form button {
+        width: 100%;
+    }
+
+    .library-tabs {
+        flex-wrap: wrap;
+    }
+
+    .library-tab {
+        flex: 1 1 auto;
+        padding: 12px 14px;
+    }
+
+    .movie-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .movie-info {
+        padding: 12px;
+    }
+
+    .profile-modal-content {
+        padding: 30px 20px;
+    }
+
+    #back-to-top {
+        right: 15px;
+        bottom: 15px;
+    }
+
+    .language-switch {
+        padding: 10px 15px 0;
+    }
+}
+
+@media (max-width: 360px) {
+    .movie-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .movie-info {
+        padding: 9px;
+    }
+
+    .movie-info h3 {
+        font-size: 14px;
+    }
+
+    .movie-info button {
+        font-size: 11px;
+        padding: 9px 6px;
+    }
+
+    .login-card {
+        padding: 20px;
+    }
+
+    .profile-button {
+        width: 52px;
+        height: 52px;
+    }
+}
+
+h3 {
+    color: black !important;
+}
+
+.avatar-file-picker {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 15px 0;
+}
+
+.avatar-file-button {
+    padding: 9px 16px;
+    background: #333;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.avatar-file-button:hover {
+    background: #444;
+}
+
+#avatar-file-name {
+    color: #aaa;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+
+/* MOVIE RATING BUTTON */
+.movie-rating-button {
+    margin-top: 10px;
+    padding: 7px 12px;
+    border: 1px solid #555;
+    border-radius: 6px;
+    background: transparent;
+    color: #f5b82e;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.movie-rating-button:hover {
+    background: rgba(245, 184, 46, 0.1);
+    border-color: #f5b82e;
+}
+
+/* RATING MODAL */
+.rating-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(0, 0, 0, 0.8);
+}
+
+.rating-modal {
+    width: 100%;
+    max-width: 420px;
+    padding: 28px 22px;
+    border: 1px solid #444;
+    border-radius: 14px;
+    background: #1c1c1c;
+    color: white;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.rating-modal h2 {
+    margin: 0 0 8px;
+}
+
+.rating-modal-movie {
+    color: #aaa;
+    margin-bottom: 20px;
+}
+
+.rating-modal-score {
+    margin-bottom: 15px;
+    color: #f5b82e;
+    font-size: 36px;
+    font-weight: bold;
+}
+
+.rating-modal-stars {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 12px;
+}
+
+.rating-modal-stars button {
+    padding: 4px;
+    border: none;
+    background: transparent;
+    color: #666;
+    font-size: 27px;
+    cursor: pointer;
+    transition: color 0.15s, transform 0.15s;
+}
+
+.rating-modal-stars button.selected {
+    color: #f5b82e;
+}
+
+.rating-modal-stars button:hover {
+    transform: scale(1.15);
+}
+
+.rating-zero-button {
+    min-width: 38px;
+    padding: 6px 12px;
+    border: 1px solid #555;
+    border-radius: 6px;
+    background: transparent;
+    color: #aaa;
+    cursor: pointer;
+}
+
+.rating-zero-button.selected {
+    border-color: #f5b82e;
+    color: #f5b82e;
+}
+
+.rating-modal-description {
+    margin: 12px 0 20px;
+    color: #aaa;
+    font-size: 13px;
+}
+
+.rating-modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.rating-modal-actions button {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #555;
+    border-radius: 6px;
+    background: #333;
+    color: white;
+    cursor: pointer;
+}
+
+.rating-modal-actions button:last-child {
+    border-color: #f5b82e;
+    background: #f5b82e;
+    color: #171717;
+    font-weight: bold;
+}
+
+.rating-modal-actions button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* MOBILE */
+@media (max-width: 480px) {
+    .rating-modal {
+        padding: 24px 14px;
+    }
+
+    .rating-modal-stars {
+        gap: 2px;
+    }
+
+    .rating-modal-stars button {
+        font-size: 25px;
+        padding: 5px;
+    }
+}
+
+/* RATING MODAL */
+
+.rating-modal-overlay {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(0, 0, 0, 0.8);
+    overflow-y: auto;
+}
+
+.rating-modal {
+    width: 100%;
+    max-width: 420px;
+    padding: 28px 24px;
+    border: 1px solid #444;
+    border-radius: 14px;
+    background: #1c1c1c;
+    color: white;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.rating-modal h2 {
+    margin: 0 0 10px;
+}
+
+.rating-modal-movie {
+    margin-bottom: 20px;
+    color: #aaa;
+}
+
+.rating-modal-score {
+    margin-bottom: 15px;
+    color: #f5b82e;
+    font-size: 36px;
+    font-weight: bold;
+}
+
+.rating-modal-stars {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 15px;
+}
+
+.rating-modal-stars button {
+    padding: 4px;
+    border: none;
+    background: transparent;
+    color: #666;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+.rating-modal-stars button.selected {
+    color: #f5b82e;
+}
+
+.rating-modal-stars button:hover {
+    transform: scale(1.15);
+}
+
+.rating-zero-button {
+    min-width: 38px;
+    padding: 6px 12px;
+    border: 1px solid #555;
+    border-radius: 6px;
+    background: transparent;
+    color: #aaa;
+    cursor: pointer;
+}
+
+.rating-zero-button.selected {
+    border-color: #f5b82e;
+    color: #f5b82e;
+}
+
+.rating-modal-description {
+    margin: 12px 0 20px;
+    color: #aaa;
+    font-size: 13px;
+}
+
+.rating-modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.rating-modal-actions button {
+    flex: 1;
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid #555;
+    border-radius: 6px;
+    background: #333;
+    color: white;
+    cursor: pointer;
+}
+
+.rating-modal-actions button:last-child {
+    border-color: #f5b82e;
+    background: #f5b82e;
+    color: #171717;
+    font-weight: bold;
+}
+
+.rating-modal-actions button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+@media (max-width: 480px) {
+    .rating-modal {
+        padding: 24px 16px;
+    }
+
+    .rating-modal-stars {
+        gap: 2px;
+    }
+
+    .rating-modal-stars button {
+        padding: 5px 3px;
+        font-size: 24px;
+    }
 }

@@ -8,27 +8,63 @@ const SUPABASE_KEY = "sb_publishable_wvKD5Dbn1vd5wOqJjMWybA_ktDxq7pA";
 const TMDB_API_KEY = "eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJlYTE1MmIxZGNlNjE4YTM1NDhiOTRmNWI1MzNmZWQ5OSIsIm5iZiI6MTc5Mzg2MzEyOC41ODA5OTk5LCJzdWIiOiI2YWVjMmRkOGFiYzljNWQxNzc4YjE2ZDIiLCJzY29wZXMiOlsiYXBpX3JlYWQiXSwidmVyc2lvbiI6MX0.SRoSDFN6Hvo8Fu27s83NzA_tB6YSEDeEXoz-1H6tC7A";
 
 const genreNames = {
-    28: "Akcja",
-    12: "Przygodowy",
-    16: "Animacja",
-    35: "Komedia",
-    80: "Kryminał",
-    99: "Dokumentalny",
-    18: "Dramat",
-    10751: "Familijny",
-    14: "Fantasy",
-    36: "Historyczny",
-    27: "Horror",
-    10402: "Muzyczny",
-    9648: "Tajemnica",
-    10749: "Romans",
-    878: "Science fiction",
-    10770: "Film telewizyjny",
-    53: "Thriller",
-    10752: "Wojenny",
-    37: "Western"
+    pl: {
+        28: "Akcja",
+        12: "Przygodowy",
+        16: "Animacja",
+        35: "Komedia",
+        80: "Kryminał",
+        99: "Dokumentalny",
+        18: "Dramat",
+        10751: "Familijny",
+        14: "Fantasy",
+        36: "Historyczny",
+        27: "Horror",
+        10402: "Muzyczny",
+        9648: "Tajemnica",
+        10749: "Romans",
+        878: "Science fiction",
+        10770: "Film telewizyjny",
+        53: "Thriller",
+        10752: "Wojenny",
+        37: "Western"
+    },
+    en: {
+        28: "Action",
+        12: "Adventure",
+        16: "Animation",
+        35: "Comedy",
+        80: "Crime",
+        99: "Documentary",
+        18: "Drama",
+        10751: "Family",
+        14: "Fantasy",
+        36: "History",
+        27: "Horror",
+        10402: "Music",
+        9648: "Mystery",
+        10749: "Romance",
+        878: "Science Fiction",
+        10770: "TV Movie",
+        53: "Thriller",
+        10752: "War",
+        37: "Western"
+    }
 };
 
+// Get translated genre names
+function getGenreNames(genreIds) {
+    if (!genreIds || !genreIds.length) {
+        return currentLanguage === "pl"
+            ? "Brak informacji o gatunkach"
+            : "No genre information";
+    }
+
+    return genreIds
+        .map(id => genreNames[currentLanguage][id])
+        .filter(Boolean)
+        .join(", ");
+}
 const rememberMeStorage = {
     getItem(key) {
         if (localStorage.getItem("rememberMe") === "true") {
@@ -66,7 +102,95 @@ const supabaseClient = window.supabase.createClient(
         }
     }
 );
-    
+
+// ==========================================
+// LANGUAGE SYSTEM
+// ==========================================
+
+let translations = {};
+let currentLanguage = localStorage.getItem("selectedLanguage") || "pl";
+
+// Get translation by key
+function t(key) {
+    return key.split(".").reduce((obj, part) => obj?.[part], translations[currentLanguage]) || key;
+}
+
+// Apply translations to HTML
+function applyTranslations() {
+    document.querySelectorAll("[data-i18n]").forEach(element => {
+        element.textContent = t(element.dataset.i18n);
+    });
+
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
+        element.placeholder = t(element.dataset.i18nPlaceholder);
+    });
+
+    document.querySelectorAll("[data-i18n-title]").forEach(element => {
+        element.title = t(element.dataset.i18nTitle);
+    });
+}
+
+// Change language
+function setLanguage(language, refresh = true) {
+    currentLanguage = language;
+    localStorage.setItem("selectedLanguage", language);
+
+    document.documentElement.lang = language;
+
+    document.getElementById("lang-pl")?.classList.toggle("active", language === "pl");
+    document.getElementById("lang-en")?.classList.toggle("active", language === "en");
+
+    applyTranslations();
+
+    if (refresh) {
+        if (mainScreen && !mainScreen.classList.contains("hidden")) {
+            searchMovies();
+
+            if (!usersSection.classList.contains("hidden")) {
+                if (!userLibraryView.classList.contains("hidden")) {
+                    loadPublicUserMovies();
+                } else {
+                    loadPublicUsers();
+                }
+            } else if (!libraryMovies.classList.contains("hidden")) {
+                loadLibraryMovies();
+            }
+        }
+    }
+}
+
+// Load translations
+async function initializeLanguage() {
+    try {
+        const response = await fetch("translations.json");
+
+        if (!response.ok) {
+            throw new Error("Could not load translations.json");
+        }
+
+        translations = await response.json();
+
+        if (!translations[currentLanguage]) {
+            currentLanguage = "pl";
+        }
+
+        setLanguage(currentLanguage, false);
+    } catch (error) {
+        console.error("Translation loading error:", error);
+    }
+}
+
+// Language buttons
+document.addEventListener("click", (event) => {
+    if (event.target.closest("#lang-pl")) {
+        setLanguage("pl");
+    }
+
+    if (event.target.closest("#lang-en")) {
+        setLanguage("en");
+    }
+});
+
 
 // ==========================================
 // HTML ELEMENTS
@@ -104,6 +228,9 @@ const selectedUserAvatar = document.getElementById("selected-user-avatar");
 
 // LOAD USER AVATAR
 async function loadUserAvatar() {
+    headerAvatar.src = "default-avatar.png";
+    profilePreview.src = "default-avatar.png";
+
     const { data: { user }, error: userError } =
         await supabaseClient.auth.getUser();
 
@@ -145,11 +272,17 @@ profileModal.addEventListener("click", (event) => {
 });
 
 // PREVIEW SELECTED AVATAR
+// PREVIEW SELECTED AVATAR
+const avatarFileName = document.getElementById("avatar-file-name");
+
 avatarInput.addEventListener("change", () => {
     const file = avatarInput.files[0];
 
     if (file) {
         profilePreview.src = URL.createObjectURL(file);
+        avatarFileName.textContent = file.name;
+    } else {
+        avatarFileName.textContent = t("profile.noFileChosen");
     }
 });
 
@@ -220,6 +353,7 @@ saveAvatarButton.addEventListener("click", async () => {
 
         profileModal.classList.add("hidden");
         avatarInput.value = "";
+        avatarFileName.textContent = t("profile.noFileChosen");
 
         alert("Zdjęcie profilowe zostało zapisane!");
 
@@ -415,8 +549,9 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
 // INITIALIZATION
 // ==========================================
 
-checkSession();
-
+initializeLanguage().then(() => {
+    checkSession();
+});
 
 // ==========================================
 // TMDB MOVIE SEARCH
@@ -458,8 +593,7 @@ async function searchMovies() {
 
         if (query) {
             // Search by title and optionally filter by year
-            url = `https://api.themoviedb.org/3/search/movie?query=${encodeURIComponent(query)}&language=pl-PL&page=1`;
-
+            url = `https://api.themoviedb.org/3/search/movie?query=${encodeURIComponent(query)}&language=${currentLanguage === "pl" ? "pl-PL" : "en-US"}&page=1`;
             if (selectedYear) {
                 url += `&primary_release_year=${selectedYear}`;
             }
@@ -474,9 +608,9 @@ async function searchMovies() {
             const startDate = sixMonthsAgo.toISOString().split("T")[0];
 
             if (selectedYear) {
-                url = `https://api.themoviedb.org/3/discover/movie?language=pl-PL&sort_by=popularity.desc&primary_release_year=${selectedYear}&vote_count.gte=5&include_adult=false&page=1`;
+                url = `https://api.themoviedb.org/3/discover/movie?language=${currentLanguage === "pl" ? "pl-PL" : "en-US"}&sort_by=popularity.desc&primary_release_year=${selectedYear}&vote_count.gte=5&include_adult=false&page=1`;
             } else {
-                url = `https://api.themoviedb.org/3/discover/movie?language=pl-PL&sort_by=primary_release_date.desc&primary_release_date.gte=${startDate}&primary_release_date.lte=${today}&vote_count.gte=20&include_adult=false&page=1`;
+                url = `https://api.themoviedb.org/3/discover/movie?language=${currentLanguage === "pl" ? "pl-PL" : "en-US"}&sort_by=primary_release_date.desc&primary_release_date.gte=${startDate}&primary_release_date.lte=${today}&vote_count.gte=20&include_adult=false&page=1`;
             }
         }
 
@@ -559,15 +693,13 @@ async function searchMovies() {
             // Gatunki filmu
             const genres = document.createElement("p");
             genres.className = "movie-genres";
-            genres.textContent = movie.genre_ids?.length
-                ? movie.genre_ids.map(id => genreNames[id]).filter(Boolean).join(", ")
-                : "Brak informacji o gatunkach";
+            genres.textContent = getGenreNames(movie.genre_ids);
 
             const watchlistButton = document.createElement("button");
-            watchlistButton.textContent = "Dodaj do obejrzenia";
+            watchlistButton.textContent = t("buttons.addToList");
 
             const watchedButton = document.createElement("button");
-            watchedButton.textContent = "Oznacz jako obejrzany";
+            watchedButton.textContent = t("buttons.markWatched");
 
             // Sprawdzenie aktualnego statusu filmu
             const savedStatus = savedMovieStatuses.get(movie.id);
@@ -581,12 +713,12 @@ async function searchMovies() {
             }
 
             if (savedStatus === "watchlist") {
-                watchlistButton.textContent = "Dodano do obejrzenia ✓";
+                watchlistButton.textContent = t("buttons.addedToList");
                 watchlistButton.disabled = true;
             }
 
             if (savedStatus === "watched") {
-                watchlistButton.textContent = "Obejrzany ✓";
+                watchlistButton.textContent = t("buttons.watched");
                 watchlistButton.disabled = true;
 
                 watchedButton.remove();
@@ -667,7 +799,7 @@ movieSearchForm.addEventListener("submit", (event) => {
 
 async function saveMovie(movie, status, button) {
     button.disabled = true;
-    button.textContent = "Saving...";
+    button.textContent = t("buttons.saving");
 
     try {
         const { data: { user }, error: userError } =
@@ -678,7 +810,7 @@ async function saveMovie(movie, status, button) {
         }
 
         const genres = (movie.genre_ids || [])
-            .map(id => genreNames[id])
+            .map(id => genreNames[currentLanguage][id])
             .filter(Boolean);
 
         const releaseYear = movie.release_date
@@ -707,8 +839,8 @@ async function saveMovie(movie, status, button) {
         if (error) throw error;
 
         button.textContent = status === "watched"
-            ? "Obejrzany"
-            : "Dodano na listę";
+            ? t("buttons.watched")
+            : t("buttons.addedToList");
 
         await loadMovieStatistics();
         await searchMovies();
@@ -718,8 +850,8 @@ async function saveMovie(movie, status, button) {
         searchError.textContent = error.message;
         button.disabled = false;
         button.textContent = status === "watched"
-            ? "Oznacz jako obejrzany"
-            : "Dodaj do obejrzenia";
+            ? t("buttons.markWatched")
+            : t("buttons.addToList");
     }
 }
 
@@ -909,51 +1041,133 @@ async function loadLibraryMovies() {
         year.textContent = movie.release_year || "Unknown year";
 
         const genres = document.createElement("p");
-        genres.textContent = movie.genres?.join(", ") || "No genres";
+        genres.className = "movie-genres";
+        genres.textContent = getGenreNames(movie.genre_ids);
 
         info.append(title, year, genres);
 
-        // Display movie rating on watched list
-        // Display and manage movie rating
+        // Rating button and modal
         if (activeLibraryTab === "watched") {
+            const hasRating = movieRatings.has(String(movie.tmdb_id));
+            const currentRating = hasRating
+                ? movieRatings.get(String(movie.tmdb_id))
+                : null;
 
-            const currentRating = movieRatings.get(String(movie.tmdb_id)) || 0;
+            const ratingButton = document.createElement("button");
+            ratingButton.type = "button";
+            ratingButton.className = "movie-rating-button";
 
-            const ratingContainer = document.createElement("div");
-            ratingContainer.className = "movie-rating";
+            function updateRatingButton() {
+                ratingButton.textContent = hasRating
+                    ? `★ ${currentRating}/10`
+                    : `☆ ${t("ratings.rateMovie")}`;
+            }
 
-            const ratingLabel = document.createElement("p");
-            ratingLabel.textContent = currentRating
-                ? `Twoja ocena: ${currentRating}/10`
-                : "Oceń film:";
+            updateRatingButton();
 
-            const starsContainer = document.createElement("div");
-            starsContainer.className = "rating-stars";
+            ratingButton.addEventListener("click", () => {
+                console.log("RATING BUTTON CLICKED");
 
-            for (let i = 1; i <= 10; i++) {
+                let selectedRating = currentRating ?? 0;
 
-                const star = document.createElement("button");
-                star.type = "button";
-                star.className = "rating-star";
-                star.textContent = i <= currentRating ? "★" : "☆";
-                star.title = `${i}/10`;
+                const overlay = document.createElement("div");
+                overlay.className = "rating-modal-overlay";
 
-                if (i <= currentRating) {
-                    star.classList.add("active");
+                const modal = document.createElement("div");
+                modal.className = "rating-modal";
+
+                const heading = document.createElement("h2");
+                heading.textContent = t("ratings.rateMovie");
+
+                const movieName = document.createElement("p");
+                movieName.className = "rating-modal-movie";
+                movieName.textContent = movie.title;
+
+                const score = document.createElement("div");
+                score.className = "rating-modal-score";
+
+                const stars = document.createElement("div");
+                stars.className = "rating-modal-stars";
+
+                const zeroButton = document.createElement("button");
+                zeroButton.type = "button";
+                zeroButton.className = "rating-zero-button";
+                zeroButton.textContent = "0";
+
+                function updateSelection() {
+                    score.textContent = `${selectedRating}/10`;
+
+                    stars.querySelectorAll("button").forEach((star, index) => {
+                        star.classList.toggle(
+                            "selected",
+                            index < selectedRating
+                        );
+                    });
+
+                    zeroButton.classList.toggle(
+                        "selected",
+                        selectedRating === 0
+                    );
                 }
 
-                star.addEventListener("click", async () => {
+                for (let i = 1; i <= 10; i++) {
+                    const star = document.createElement("button");
+                    star.type = "button";
+                    star.textContent = "★";
+                    star.title = `${i}/10`;
+                    star.setAttribute("aria-label", `${i}/10`);
 
-                    starsContainer.querySelectorAll("button").forEach(button => {
-                        button.disabled = true;
+                    star.addEventListener("click", () => {
+                        selectedRating = i;
+                        updateSelection();
                     });
+
+                    stars.appendChild(star);
+                }
+
+                zeroButton.addEventListener("click", () => {
+                    selectedRating = 0;
+                    updateSelection();
+                });
+
+                const description = document.createElement("p");
+                description.className = "rating-modal-description";
+                description.textContent = "";
+
+                const buttons = document.createElement("div");
+                buttons.className = "rating-modal-actions";
+
+                const cancelButton = document.createElement("button");
+                cancelButton.type = "button";
+                cancelButton.textContent = t("ratings.cancel");
+
+                const saveButton = document.createElement("button");
+                saveButton.type = "button";
+                saveButton.textContent = t("ratings.save");
+
+                function closeModal() {
+                    overlay.remove();
+                }
+
+                cancelButton.addEventListener("click", closeModal);
+
+                overlay.addEventListener("click", event => {
+                    if (event.target === overlay) {
+                        closeModal();
+                    }
+                });
+
+                saveButton.addEventListener("click", async () => {
+
+                    saveButton.disabled = true;
+                    saveButton.textContent = t("ratings.saving");
 
                     const { error: ratingError } = await supabaseClient
                         .from("movie_ratings")
                         .upsert({
                             user_id: user.id,
                             tmdb_id: movie.tmdb_id,
-                            rating: i,
+                            rating: selectedRating,
                             updated_at: new Date().toISOString()
                         }, {
                             onConflict: "user_id,tmdb_id"
@@ -961,23 +1175,38 @@ async function loadLibraryMovies() {
 
                     if (ratingError) {
                         console.error("Rating save error:", ratingError);
-                        alert("Nie udało się zapisać oceny.");
-
-                        starsContainer.querySelectorAll("button").forEach(button => {
-                            button.disabled = false;
-                        });
-
+                        alert(t("ratings.saveError"));
+                        saveButton.disabled = false;
+                        saveButton.textContent = t("ratings.save");
                         return;
                     }
 
+                    closeModal();
                     await loadLibraryMovies();
                 });
 
-                starsContainer.appendChild(star);
-            }
+                buttons.append(cancelButton, saveButton);
 
-            ratingContainer.append(ratingLabel, starsContainer);
-            info.appendChild(ratingContainer);
+                modal.append(
+                    heading,
+                    movieName,
+                    score,
+                    stars,
+                    zeroButton,
+                    description,
+                    buttons
+                );
+
+                overlay.appendChild(modal);
+                document.body.appendChild(overlay);
+
+                console.log("MODAL ADDED:", document.querySelector(".rating-modal-overlay"));
+                console.log("MODAL POSITION:", overlay.getBoundingClientRect());
+
+                updateSelection();
+            });
+
+            info.appendChild(ratingButton);
         }
 
         // Action buttons
@@ -987,11 +1216,11 @@ async function loadLibraryMovies() {
         // Move to Watched button (only in To Watch)
         if (activeLibraryTab === "watchlist") {
             const watchedButton = document.createElement("button");
-            watchedButton.textContent = "Oznacz jako obejrzany";
+            watchedButton.textContent = t("buttons.markWatched");
 
             watchedButton.addEventListener("click", async () => {
                 watchedButton.disabled = true;
-                watchedButton.textContent = "Updating...";
+                watchedButton.textContent = t("buttons.updating");
 
                 const { error: updateError } = await supabaseClient
                     .from("movies")
@@ -1005,7 +1234,7 @@ async function loadLibraryMovies() {
                 if (updateError) {
                     console.error("Movie update error:", updateError);
                     watchedButton.disabled = false;
-                    watchedButton.textContent = "Mark as Watched";
+                    watchedButton.textContent = t("buttons.markWatched");
                     return;
                 }
 
@@ -1017,7 +1246,7 @@ async function loadLibraryMovies() {
 
         // Remove button (in both tabs)
         const removeButton = document.createElement("button");
-        removeButton.textContent = "Usuń";
+        removeButton.textContent = t("buttons.remove");
         removeButton.className = "remove-movie-button";
 
         removeButton.addEventListener("click", async () => {
@@ -1026,9 +1255,9 @@ async function loadLibraryMovies() {
             }
 
             removeButton.disabled = true;
-            removeButton.textContent = "Removing...";
+            removeButton.textContent = t("buttons.removing");
 
-            // Usuń ocenę filmu, jeśli usuwamy go z obejrzanych
+            // Delete rating when removing a watched movie
             if (activeLibraryTab === "watched") {
                 const { error: ratingDeleteError } = await supabaseClient
                     .from("movie_ratings")
@@ -1039,12 +1268,12 @@ async function loadLibraryMovies() {
                 if (ratingDeleteError) {
                     console.error("Rating deletion error:", ratingDeleteError);
                     removeButton.disabled = false;
-                    removeButton.textContent = "Usuń";
+                    removeButton.textContent = t("buttons.remove");
                     return;
                 }
             }
 
-            // Usuń film z biblioteki
+            // Delete movie from library
             const { error: deleteError } = await supabaseClient
                 .from("movies")
                 .delete()
@@ -1054,7 +1283,7 @@ async function loadLibraryMovies() {
             if (deleteError) {
                 console.error("Movie deletion error:", deleteError);
                 removeButton.disabled = false;
-                removeButton.textContent = "Usuń";
+                removeButton.textContent = t("buttons.remove");
                 return;
             }
 
@@ -1070,19 +1299,20 @@ async function loadLibraryMovies() {
 }
 
 
+
 // ==========================================
 // LOAD PUBLIC USERS
 // ==========================================
 
 async function loadPublicUsers() {
 
-    usersList.innerHTML = "<p>Ładowanie użytkowników...</p>";
+    usersList.innerHTML = `<p>${t("users.loading")}</p>`;
 
     const { data: { user }, error: userError } =
         await supabaseClient.auth.getUser();
 
     if (userError || !user) {
-        usersList.textContent = "Nie udało się pobrać użytkownika.";
+        usersList.textContent = t("users.userError");
         return;
     }
 
@@ -1095,14 +1325,14 @@ async function loadPublicUsers() {
 
     if (error) {
         console.error("Users loading error:", error);
-        usersList.textContent = "Nie udało się załadować użytkowników.";
+        usersList.textContent = t("users.loadError");
         return;
     }
 
     usersList.innerHTML = "";
 
     if (!users || users.length === 0) {
-        usersList.innerHTML = "<p>Nie znaleziono innych publicznych profili.</p>";
+        usersList.innerHTML = `<p>${t("users.empty")}</p>`;
         return;
     }
 
@@ -1118,7 +1348,7 @@ async function loadPublicUsers() {
         const avatar = document.createElement("img");
         avatar.className = "user-avatar";
         avatar.src = publicUser.avatar_url || "default-avatar.png";
-        avatar.alt = "Zdjęcie profilowe";
+        avatar.alt = t("users.avatarAlt");
 
         avatarContainer.appendChild(avatar);
 
@@ -1128,7 +1358,7 @@ async function loadPublicUsers() {
 
         // VIEW LIBRARY BUTTON
         const viewButton = document.createElement("button");
-        viewButton.textContent = "Zobacz bibliotekę";
+        viewButton.textContent = t("users.viewLibrary");
 
         viewButton.addEventListener("click", () => {
             openPublicUserLibrary(
@@ -1230,15 +1460,16 @@ async function addPublicMovieToMyLibrary(movie, status) {
 // ==========================================
 
 
+
 async function loadPublicUserMovies() {
 
-    userLibraryMovies.innerHTML = "<p>Ładowanie filmów...</p>";
+    userLibraryMovies.innerHTML = `<p>${t("users.loadingMovies")}</p>`;
 
     const { data: { user }, error: userError } =
         await supabaseClient.auth.getUser();
 
     if (userError || !user) {
-        userLibraryMovies.textContent = "Nie udało się pobrać użytkownika.";
+        userLibraryMovies.textContent = t("users.movieError");
         return;
     }
 
@@ -1252,7 +1483,7 @@ async function loadPublicUserMovies() {
 
     if (error) {
         console.error("Public library error:", error);
-        userLibraryMovies.textContent = "Nie udało się załadować filmów.";
+        userLibraryMovies.textContent = t("users.loadMoviesError");
         return;
     }
 
@@ -1275,6 +1506,7 @@ async function loadPublicUserMovies() {
             rating.rating
         ])
     );
+
     // Load my own movie collection
     const { data: myMovies, error: myMoviesError } =
         await supabaseClient
@@ -1299,7 +1531,7 @@ async function loadPublicUserMovies() {
 
     if (!movies || movies.length === 0) {
         userLibraryMovies.innerHTML =
-            "<p>Ta lista jest jeszcze pusta.</p>";
+            `<p>${t("users.emptyLibrary")}</p>`;
         return;
     }
 
@@ -1317,7 +1549,7 @@ async function loadPublicUserMovies() {
         } else {
             const noPoster = document.createElement("div");
             noPoster.className = "no-poster";
-            noPoster.textContent = "Brak plakatu";
+            noPoster.textContent = t("users.noPoster");
             card.appendChild(noPoster);
         }
 
@@ -1329,12 +1561,11 @@ async function loadPublicUserMovies() {
         title.textContent = movie.title;
 
         const year = document.createElement("p");
-        year.textContent = movie.release_year || "Nieznany rok";
+        year.textContent = movie.release_year || t("users.unknownYear");
 
         const genres = document.createElement("p");
         genres.className = "movie-genres";
-        genres.textContent =
-            movie.genres?.join(", ") || "Brak gatunków";
+        genres.textContent = getGenreNames(movie.genre_ids);
 
         info.append(title, year, genres);
 
@@ -1348,21 +1579,23 @@ async function loadPublicUserMovies() {
         if (existingStatus === "watched") {
 
             const statusLabel = document.createElement("button");
-            statusLabel.textContent = "Obejrzany ✓";
+            statusLabel.textContent = t("buttons.watched");
             statusLabel.disabled = true;
+            statusLabel.classList.add("status-label");
             actions.appendChild(statusLabel);
 
         } else if (existingStatus === "watchlist") {
 
             const statusLabel = document.createElement("button");
-            statusLabel.textContent = "Dodano do obejrzenia ✓";
+            statusLabel.textContent = t("buttons.addedToList");
             statusLabel.disabled = true;
+            statusLabel.classList.add("status-label");
             actions.appendChild(statusLabel);
 
         } else {
 
             const watchlistButton = document.createElement("button");
-            watchlistButton.textContent = "Dodaj do obejrzenia";
+            watchlistButton.textContent = t("buttons.addToList");
 
             watchlistButton.addEventListener("click", async () => {
                 watchlistButton.disabled = true;
@@ -1370,7 +1603,7 @@ async function loadPublicUserMovies() {
             });
 
             const watchedButton = document.createElement("button");
-            watchedButton.textContent = "Dodaj do obejrzanych";
+            watchedButton.textContent = t("buttons.markWatched");
 
             watchedButton.addEventListener("click", async () => {
                 watchedButton.disabled = true;

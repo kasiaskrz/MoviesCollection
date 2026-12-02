@@ -1,0 +1,150 @@
+{
+    "pl": {
+        "login": {
+            "username": "Nazwa użytkownika",
+            "usernamePlaceholder": "Wpisz nazwę użytkownika",
+            "password": "Hasło",
+            "passwordPlaceholder": "Wpisz hasło",
+            "rememberMe": "Zapamiętaj mnie",
+            "submit": "Zaloguj się"
+        },
+        "header": {
+            "profile": "Profil",
+            "logout": "Wyloguj się",
+            "welcome": "Witaj ponownie!"
+        },
+        "stats": {
+            "watched": "Obejrzane filmy",
+            "watchlist": "Filmy do obejrzenia"
+        },
+        "search": {
+            "title": "Wyszukaj filmy",
+            "placeholder": "Wpisz tytuł filmu...",
+            "allYears": "Wszystkie lata",
+            "submit": "Szukaj"
+        },
+        "library": {
+            "title": "Biblioteka filmów",
+            "watchlist": "Do obejrzenia",
+            "watched": "Obejrzane",
+            "users": "Użytkownicy",
+            "backToUsers": "‹ Wróć do użytkowników"
+        },
+        "profile": {
+            "title": "Twoje zdjęcie profilowe",
+            "save": "Zapisz zdjęcie",
+            "chooseFile": "Wybierz plik",
+            "noFileChosen": "Nie wybrano pliku"
+        },
+        "general": {
+            "backToTop": "Wróć na górę",
+            "profileImage": "Zdjęcie profilowe"
+        },
+        "buttons": {
+            "addToList": "Dodaj do listy",
+            "markWatched": "Oznacz jako obejrzany",
+            "remove": "Usuń",
+            "updating": "Aktualizowanie...",
+            "removing": "Usuwanie...",
+            "saving": "Zapisywanie...",
+            "watched": "Obejrzany",
+            "addedToList": "Dodano do listy"
+        },
+        "users": {
+            "loading": "Ładowanie użytkowników...",
+            "userError": "Nie udało się pobrać użytkownika.",
+            "loadError": "Nie udało się załadować użytkowników.",
+            "empty": "Nie znaleziono innych publicznych profili.",
+            "avatarAlt": "Zdjęcie profilowe",
+            "viewLibrary": "Zobacz bibliotekę",
+            "loadingMovies": "Ładowanie filmów...",
+            "movieError": "Nie udało się pobrać użytkownika.",
+            "loadMoviesError": "Nie udało się załadować filmów.",
+            "emptyLibrary": "Ta lista jest jeszcze pusta.",
+            "noPoster": "Brak plakatu",
+            "unknownYear": "Nieznany rok"
+        },
+        "ratings": {
+            "rateMovie": "Oceń",
+            "selectRating": "Wybierz ocenę od 0 do 10",
+            "cancel": "Anuluj",
+            "save": "Zapisz ocenę",
+            "saving": "Zapisywanie...",
+            "saveError": "Nie udało się zapisać oceny."
+        }
+    },
+    "en": {
+        "login": {
+            "username": "Username",
+            "usernamePlaceholder": "Enter your username",
+            "password": "Password",
+            "passwordPlaceholder": "Enter your password",
+            "rememberMe": "Remember me",
+            "submit": "Log in"
+        },
+        "header": {
+            "profile": "Profile",
+            "logout": "Log out",
+            "welcome": "Welcome back!"
+        },
+        "stats": {
+            "watched": "Watched movies",
+            "watchlist": "Movies to watch"
+        },
+        "search": {
+            "title": "Search movies",
+            "placeholder": "Enter a movie title...",
+            "allYears": "All years",
+            "submit": "Search"
+        },
+        "library": {
+            "title": "Movie library",
+            "watchlist": "To watch",
+            "watched": "Watched",
+            "users": "Users",
+            "backToUsers": "‹ Back to users"
+        },
+        "profile": {
+            "title": "Your profile picture",
+            "save": "Save picture",
+            "chooseFile": "Choose file",
+            "noFileChosen": "No file chosen"
+        },
+        "general": {
+            "backToTop": "Back to top",
+            "profileImage": "Profile picture"
+        },
+        "buttons": {
+            "addToList": "Add to list",
+            "markWatched": "Mark as watched",
+            "remove": "Remove",
+            "saving": "Saving...",
+            "watched": "Watched",
+            "addedToList": "Added to watchlist",
+            "updating": "Updating...",
+            "removing": "Removing..."
+        },
+        "users": {
+            "loading": "Loading users...",
+            "userError": "Could not retrieve user.",
+            "loadError": "Could not load users.",
+            "empty": "No other public profiles found.",
+            "avatarAlt": "Profile picture",
+            "viewLibrary": "View library",
+            "loadingMovies": "Loading movies...",
+            "movieError": "Could not retrieve user.",
+            "loadMoviesError": "Could not load movies.",
+            "emptyLibrary": "This list is empty.",
+            "noPoster": "No poster available",
+            "unknownYear": "Unknown year"
+        },
+        "ratings": {
+            "rateMovie": "Rate",
+            "selectRating": "Choose a rating from 0 to 10",
+            "cancel": "Cancel",
+            "save": "Save rating",
+            "saving": "Saving...",
+            "saveError": "Could not save rating."
+        }
+    }
+}
